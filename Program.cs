@@ -14,7 +14,6 @@ namespace Library
         static int[] Quantity = new int[MaxValue];
         static int Count = 0;
 
-
         static void Main(string[] args)
         {
             Console.Title = "Управление библиотекой";
@@ -82,18 +81,40 @@ namespace Library
                 return;
             }
 
-            Console.WriteLine("Введите название книги");
-            Title[Count] = Console.ReadLine();
+            try
+            {
+                Console.WriteLine("Введите название книги");
+                string title = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(title))
+                {
+                    Console.WriteLine("Название не может быть пустым!");
+                    return;
+                }
 
-            Console.WriteLine("Введите год издания книги");
-            int publication = int.Parse(Console.ReadLine());
-            Console.WriteLine("Введите количество страниц книги");
-            int pages = int.Parse(Console.ReadLine());
+                Console.WriteLine("Введите год издания книги");
+                if (!int.TryParse(Console.ReadLine(), out int publication) || publication < 0)
+                {
+                    Console.WriteLine("Некорректный год издания!");
+                    return;
+                }
 
-            Year[Count] = publication;
-            Quantity[Count] = pages;
-            Count++;
-            Console.WriteLine("Запись добавлена");
+                Console.WriteLine("Введите количество страниц книги");
+                if (!int.TryParse(Console.ReadLine(), out int pages) || pages <= 0)
+                {
+                    Console.WriteLine("Некорректное количество страниц!");
+                    return;
+                }
+
+                Title[Count] = title;
+                Year[Count] = publication;
+                Quantity[Count] = pages;
+                Count++;
+                Console.WriteLine("Запись добавлена");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка: {ex.Message}");
+            }
         }
     }
 }
