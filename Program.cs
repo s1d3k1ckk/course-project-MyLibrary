@@ -8,6 +8,12 @@ namespace Library
 {
     class Program
     {
+        const int MaxValue = 100;
+        static string[] Title = new string[MaxValue];
+        static int[] Year = new int[MaxValue];
+        static int[] Quantity = new int[MaxValue];
+        static int Count = 0;
+
         static void Main(string[] args)
         {
             Console.Title = "Управление библиотекой";
@@ -51,7 +57,19 @@ namespace Library
         static void ViewTitle()
         {
             Console.WriteLine("Список книг");
-            Console.WriteLine("Функция в разработке");
+            if (Count == 0)
+            {
+                Console.WriteLine("Список книг пуст");
+                return;
+            }
+            Console.WriteLine("{0, -20} {1, -10} {2, -10}", "Название книги", "Год издания", "Количество страниц");
+            Console.WriteLine(new string('-', 45));
+            for (int i = 0; i < Count; i++)
+            {
+                Console.WriteLine("{0, -20} {1, -10} {2, -10}",
+                    Title[i], Year[i], Quantity[i]);
+            }
+            Console.WriteLine($"Количество записей {Count}");
         }
 
         static void AddYear()
