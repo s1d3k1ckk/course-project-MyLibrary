@@ -14,6 +14,7 @@ namespace Library
         static int[] Quantity = new int[MaxValue];
         static int Count = 0;
 
+
         static void Main(string[] args)
         {
             Console.Title = "Управление библиотекой";
@@ -75,7 +76,24 @@ namespace Library
         static void AddYear()
         {
             Console.WriteLine("Добавление книги");
-            Console.WriteLine("Функция в разработке");
+            if (Count >= MaxValue)
+            {
+                Console.WriteLine("Ошибка добавления, мест больше нет");
+                return;
+            }
+
+            Console.WriteLine("Введите название книги");
+            Title[Count] = Console.ReadLine();
+
+            Console.WriteLine("Введите год издания книги");
+            int publication = int.Parse(Console.ReadLine());
+            Console.WriteLine("Введите количество страниц книги");
+            int pages = int.Parse(Console.ReadLine());
+
+            Year[Count] = publication;
+            Quantity[Count] = pages;
+            Count++;
+            Console.WriteLine("Запись добавлена");
         }
     }
 }
